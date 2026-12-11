@@ -44,9 +44,9 @@ class CityController extends Controller
         return new CityResource($city);
     }
 
-    public function destroy(City $city)
+        public function destroy(City $city)
     {
-        // aturan 409 untuk kecamatan ditambahkan di Tugas 2
+        abort_if($city->districts()->exists(), 409, 'City still has districts.');
 
         $city->delete();
 
